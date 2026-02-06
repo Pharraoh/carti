@@ -1,0 +1,76 @@
+
+/* Import a distinct serif font. 
+   Playfair Display is great, but Times New Roman works too. */
+   
+
+   .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #fff; /* White background */
+    overflow: hidden;
+  }
+  
+  .music-text {
+    position: relative;
+    font-family: 'Playfair Display', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 5rem; /* Base size */
+    color: #000;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1;
+    
+    /* 1. THE STRETCH: Compresses width, stretches height */
+    transform: scale(0.7, 3); 
+    
+    /* Tighten letter spacing to match the image */
+    letter-spacing: -2px;
+  }
+  
+  /* 2. THE GLITCH LAYER */
+  .music-text::before {
+    content: attr(data-text); /* Duplicates the text */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* This creates the "slice" in the middle */
+    /* polygon(x y, x y, x y, x y) -> Top Left, Top Right, Bottom Right, Bottom Left */
+    clip-path: polygon(0% 42%, 100% 42%, 100% 58%, 0% 58%);
+    
+    /* Shift the slice slightly to create the disjointed look */
+    transform: translate(-3px, 0); 
+    
+    /* Ensure the background of the slice covers the text behind it */
+    background-color: #fff; 
+    color: #000;
+    
+    /* Slight tweak to make the cut look jagged */
+    filter: blur(0.5px);
+  }
+  
+  
+  
+  
+  
+  
+  
+     /* Add this to the CSS above for extra distortion */
+  .music-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+  
+    clip-path: polygon(0% 85%, 100% 85%, 100% 100%, 0% 100%);
+  
+    transform: translate(3px, 0) skewX(-10deg);
+    background-color: #fff;
+  }

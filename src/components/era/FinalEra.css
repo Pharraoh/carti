@@ -1,0 +1,63 @@
+.paper {
+    background: #fff;
+    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  min-width: 200%;
+  animation: marquee 28s linear infinite;
+  text-shadow: 0 0 2px rgba(0,0,0,0.4);
+}
+ 
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+@keyframes vertical-marquee {
+  0% {
+    transform: translateY(20%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-vertical-marquee {
+  display: flex;
+  flex-direction: column;
+  animation: vertical-marquee 40s linear infinite;
+}
+
+.animate-vertical-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+
+.mask-gradient {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+@media (max-width: 640px) {
+  .animate-vertical-marquee {
+    animation-duration: 55s;
+  }
+}

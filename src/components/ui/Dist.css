@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap");
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;    
+  /* min-height: 300px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  /* margin-left: -800px; */
+}
+
+
+.text {
+  position: absolute;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;            
+  text-transform: uppercase;
+  user-select: none;
+
+  white-space: nowrap;               
+  line-height: 1;                    
+  text-rendering: geometricPrecision;
+  mix-blend-mode: difference;
+}
+
+@media (max-width: 640px) {
+  .text {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    letter-spacing: 0.02em;
+  }
+}
+
+
+
+.main {
+  color: #fff;
+  z-index: 2;
+}
+
+.shadow {
+  color: #fff;
+  z-index: 1;
+  opacity: 1;
+  clip-path: inset(30% 0 0 0);
+  animation: drift 2.5s infinite ease-in-out;
+}
+
+@keyframes drift {
+    0% { transform: translateY(14px); }
+    50% { transform: translateY(20px); }
+    100% { transform: translateY(14px); }
+}
+  
+  

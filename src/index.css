@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Nosifer&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1 {
+    font-family: "Nosifer", sans-serif;
+  }
+
+  .font-dielit {
+    font-family: "Rock Salt", cursive;
+  }
+
+  .font-wlr {
+    font-family: "Nosifer", sans-serif;
+  }
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+  scroll-snap-type: y mandatory;
+}
+
+
+@keyframes grain {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-2%, -2%);
+  }
+  20% {
+    transform: translate(2%, -2%);
+  }
+  30% {
+    transform: translate(-2%, 2%);
+  }
+  40% {
+    transform: translate(2%, 2%);
+  }
+  50% {
+    transform: translate(-1%, 1%);
+  }
+  60% {
+    transform: translate(1%, -1%);
+  }
+  70% {
+    transform: translate(-1%, -1%);
+  }
+  80% {
+    transform: translate(1%, 1%);
+  }
+  90% {
+    transform: translate(-1%, 0);
+  }
+}
+
+
+@keyframes grain {
+  0%, 100% { transform: translate(0,0); }
+  10% { transform: translate(-1%, -1%); }
+  20% { transform: translate(1%, -1%); }
+  30% { transform: translate(-1%, 1%); }
+  40% { transform: translate(1%, 1%); }
+}
+
+@keyframes dust {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100px); }
+}
+
+@keyframes scratch {
+  0% { transform: translateX(0); opacity: 0.1; }
+  50% { opacity: 0.25; }
+  100% { transform: translateX(-50px); opacity: 0.1; }
+}
+
+.animate-grain {
+  animation: grain 0.6s steps(10) infinite;
+}
+
+.animate-dust {
+  animation: dust 6s linear infinite;
+}
+
+.animate-scratch {
+  animation: scratch 1.5s steps(2) infinite;
+}
+
+
+.vhs-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+}
+
+.vhs-dust {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image: url("https://raw.githubusercontent.com/taimoorshahzada/noise-assets/main/scratches.png");
+  background-size: cover;
+  opacity: 0.15;
+  animation: dustMove 0.6s steps(2) infinite;
+}
+
+@keyframes dustMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-2%, -2%); }
+}
+
+.vhs-scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: flicker 0.12s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.25; }
+  50% { opacity: 0.15; }
+  100% { opacity: 0.25; }
+}
+
+
+
+
